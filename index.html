@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRO MARKET</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background: radial-gradient(#0b1228, #01010f);
+}
+
+/* Космические звёзды */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 4s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to   { opacity: 0.8; }
+}
+
+.wrap {
+    max-width: 450px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.item {
+    background: rgba(255,255,255,0.08);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+button {
+    background: #006aff;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.15s;
+}
+button:hover {
+    background: #004dcc;
+}
+
+.addr {
+    font-size: 11px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px;
+    border-radius: 5px;
+    word-break: break-all;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+    <h2>ASTRO MARKET</h2>
+    <p>Оплата через <b>@CryptoBot</b></p>
+
+    <div class="addr">
+        Адрес для оплаты:<br>
+        UQDshc_H_RAJNi5CG1oBQfUQ1lQBB6tz54Kf2h756Xp1461q
+    </div>
+
+    <h3>Каталог</h3>
+    <div id="list"></div>
+</div>
+
+<script>
+// Создаем звёзды на фоне
+const starCount = 80;
+for(let i=0;i<starCount;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    let size = Math.random()*2+1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.top = Math.random()*window.innerHeight + "px";
+    star.style.left = Math.random()*window.innerWidth + "px";
+    document.body.appendChild(star);
+}
+</script>
+
+<!-- Подключаем каталог -->
+<script src="catalog.js"></script>
+
+</body>
+</html>
